@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - JWT_SECRET=your_super_secret_key_here
+      - DATABASE_URL=unused_for_sqlite
+      - NODE_ENV=docker
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: sh -c "npm install && node seed_demo.js && npm start"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8081:8080"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
